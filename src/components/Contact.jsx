@@ -38,15 +38,33 @@ const Contact = () => {
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSubmitting(true);
-    // Simulate API request delay
+
+    // Format the WhatsApp message text
+    const formattedMessage = `Hello! I saw your portfolio and wanted to reach out:
+
+*Name:* ${formData.name}
+*Email:* ${formData.email}
+*Subject:* ${formData.subject || 'N/A'}
+
+*Message:*
+${formData.message}`;
+
+    const encodedMessage = encodeURIComponent(formattedMessage);
+    const whatsappUrl = `https://wa.me/919415590278?text=${encodedMessage}`;
+
+    // Simulate short delay, open WhatsApp, and reset form
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitSuccess(true);
+      
+      // Open WhatsApp link in a new tab
+      window.open(whatsappUrl, '_blank');
+      
       setFormData({ name: '', email: '', subject: '', message: '' });
 
       // Clear success notification after 5s
       setTimeout(() => setSubmitSuccess(false), 5000);
-    }, 1800);
+    }, 1000);
   };
 
   const handleInputChange = (e) => {
