@@ -10,7 +10,6 @@ import Skills from './components/Skills';
 import Services from './components/Services';
 import Projects from './components/Projects';
 import Journey from './components/Journey';
-import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackgroundGlow from './components/BackgroundGlow';
@@ -42,7 +41,6 @@ function App() {
             <Services />
             <Projects />
             <Journey />
-            <Testimonials />
             <Contact />
           </main>
 
